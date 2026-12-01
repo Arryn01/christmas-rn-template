@@ -1,43 +1,72 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+# ─────────────────────────────────────────────
+#  SECRETS: never commit any of these
+# ─────────────────────────────────────────────
+# Local environment files (only .env.example is committed)
+.env
+.env.*
+!.env.example
 
-# dependencies
+# Firebase Functions local secrets / emulator config
+functions/.secret.local
+functions/.env
+functions/.env.*
+!functions/.env.example
+.runtimeconfig.json
+
+# Service account / admin credentials (these grant FULL access to your project)
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+service-account*.json
+
+# Native Firebase config files (not truly secret, but keep them per-app, not in a public template)
+google-services.json
+GoogleService-Info.plist
+
+# Signing keys & certificates
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+
+# ─────────────────────────────────────────────
+#  Expo / React Native
+# ─────────────────────────────────────────────
 node_modules/
-
-# Expo
 .expo/
 dist/
 web-build/
 expo-env.d.ts
-
-# Native
 .kotlin/
 *.orig.*
-*.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
-
-# Metro
 .metro-health-check*
 
-# debug
+# Generated native folders (Expo prebuild / CNG)
+/ios
+/android
+
+# Firebase local
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Testing
+coverage/
+
+# TypeScript
+*.tsbuildinfo
+
+# Logs
 npm-debug.*
 yarn-debug.*
 yarn-error.*
 
-# macOS
+# OS / editors
 .DS_Store
-*.pem
-
-# local env files
-.env*.local
-
-# typescript
-*.tsbuildinfo
-
-example
-
-# generated native folders
-/ios
-/android
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
